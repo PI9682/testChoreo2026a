@@ -19,17 +19,18 @@ public class RobotGlobal {
 
 //-------------- Periodic - Runs constantly while robot turned on ----
     public void Periodic(){
-        CommandScheduler.getInstance().run();
+    
 
         Pose2d p = robot.m_swerve.getPose();
-SmartDashboard.putNumber("Pose X", p.getX());
-SmartDashboard.putNumber("Pose Y", p.getY());
-SmartDashboard.putNumber("Pose Deg", p.getRotation().getDegrees());
+        SmartDashboard.putNumber("Pose X", p.getX());
+        SmartDashboard.putNumber("Pose Y", p.getY());
+        SmartDashboard.putNumber("Pose Deg", p.getRotation().getDegrees());
 
         //Position Updating
         robot.m_swerve.updateOdometry();
-        robot.aprilTagManager.UpdateVision(robot.m_swerve.m_odometry, robot.m_swerve.m_gyro.getRotation2d().getDegrees(), robot.m_swerve.m_gyro.getRate());
+        robot.aprilTagManager.UpdateVision(robot.m_swerve.m_odometry, robot.m_swerve..getPose().getRotation().getDegrees(), robot.m_swerve.m_gyro.getRate());
 
+        CommandScheduler.getInstance().run();
         //PostData
         PublisherHelper.PublishInputs(robot);
         PublisherHelper.PublishPositions(robot);

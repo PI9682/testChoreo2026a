@@ -74,10 +74,7 @@ public class Robot extends TimedRobot {
   public void autonomousPeriodic() {
     robotAuto.Periodic();
   }
-  @Override
-  public void disabledPeriodic() {
-    robotAuto.previewStartPose();
-  }
+
 //----------        Teleop            --------------
   @Override
   public void teleopInit() {

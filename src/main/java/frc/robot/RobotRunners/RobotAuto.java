@@ -68,14 +68,7 @@ public class RobotAuto {
 
     }
 
-    public void previewStartPose() {
-    boolean isRed = DriverStation.getAlliance()
-            .map(a -> a == DriverStation.Alliance.Red).orElse(false);
 
-        Choreo.<SwerveSample>loadTrajectory("Design2")
-            .flatMap(t -> t.getInitialPose(isRed))
-            .ifPresent(robot.m_swerve::resetPose);
-    }
 //--------------        Helper Functions                  -------------
     public Command getAutonomousCommand() {
 

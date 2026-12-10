@@ -32,7 +32,9 @@ public class RobotTelo {
 
 //--------------        SetUp - On code bootup            --------------------
     public void SetUp(){
-        
+         //Set Up Buttons
+        robot.backButton.onTrue(shiftGears()); 
+        robot.startButton.onTrue(changeIsFieldRelative());
     }   
 
 //--------------        INITIATE - On Teleop Start       ------------------
@@ -42,9 +44,7 @@ public class RobotTelo {
             robot.robotAuto.m_autonomousCommand.cancel();
         }
 
-        //Set Up Buttons
-        robot.backButton.onTrue(shiftGears()); 
-        robot.startButton.onTrue(changeIsFieldRelative());
+   
         
         //Example Set Ups
         //aButton.onTrue(turnTorwardAprilTag(m_AprilTagSelected.getSelected()));   
