@@ -28,7 +28,7 @@ public class RobotGlobal {
 
         //Position Updating
         robot.m_swerve.updateOdometry();
-        robot.aprilTagManager.UpdateVision(robot.m_swerve.m_odometry, robot.m_swerve..getPose().getRotation().getDegrees(), robot.m_swerve.m_gyro.getRate());
+        robot.aprilTagManager.UpdateVision(robot.m_swerve.m_odometry, robot.m_swerve.getPose().getRotation().getDegrees(), robot.m_swerve.m_gyro.getRate());
 
         CommandScheduler.getInstance().run();
         //PostData
